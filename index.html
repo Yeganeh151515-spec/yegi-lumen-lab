@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#070b18">
+<title>YEGI LUMEN LAB | Engineering Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script defer src="script.js"></script>
+</head>
+<body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<aside class="sidebar">
+ <a class="brand" href="#overview"><span class="brand-mark">YL</span><span><b>YEGI</b><small>LUMEN LAB</small></span></a>
+ <div class="side-label">WORKSPACE</div>
+ <nav>
+  <a class="nav-link active" href="#overview"><i>◈</i> نمای کلی</a>
+  <a class="nav-link" href="#studio"><i>◉</i> استودیوی مهندسی</a>
+  <a class="nav-link" href="#photometry"><i>☼</i> شبیه‌ساز نورسنجی</a>
+  <a class="nav-link" href="#electrical"><i>⌁</i> آزمایشگاه الکتریکی</a>
+  <a class="nav-link" href="#thermal"><i>♨</i> تحلیل حرارتی</a>
+  <a class="nav-link" href="#analytics"><i>▥</i> تحلیل داده‌ها</a>
+ </nav>
+ <div class="sidebar-bottom"><span class="status-dot"></span> سیستم آماده به کار<small>ENGINE BUILD 2.0</small></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><span class="eyebrow">ENGINEERING / LIGHT SCIENCE</span><h1>آزمایشگاه دیجیتال نور</h1></div><div class="top-meta"><span class="live"><i></i> SIMULATION ONLINE</span><button class="icon-btn" id="themeInfo" title="درباره پروژه">ⓘ</button></div></header>
+<section class="hero" id="overview">
+ <div class="hero-copy"><span class="eyebrow">WELCOME TO YOUR DIGITAL TWIN</span><h2>نور را فقط مشاهده نکن؛<br><em>مهندسی‌اش کن.</em></h2><p>محیطی تعاملی برای بررسی ساختار لامپ LED، تحلیل رفتار الکتریکی و مطالعه ویژگی‌های نوری و حرارتی.</p><div class="hero-actions"><a class="primary-btn" href="#studio">ورود به استودیوی مهندسی <b>←</b></a><span class="hero-note">INTERACTIVE ENGINEERING ENVIRONMENT</span></div></div>
+ <div class="hero-visual"><div class="orbital orbital-one"></div><div class="orbital orbital-two"></div><div class="hero-bulb">✧</div><div class="hero-chip">LED<br><small>LIGHT ENGINE</small></div><span class="float-tag tag-one">PHOTOMETRY</span><span class="float-tag tag-two">THERMAL CORE</span></div>
+</section>
+<section class="metric-grid">
+ <article class="metric"><span>توان ورودی محاسبه‌شده</span><strong id="metricPower">9.0 <small>W</small></strong><i>↗</i></article>
+ <article class="metric"><span>شار نوری تخمینی</span><strong id="metricFlux">900 <small>lm</small></strong><i>◉</i></article>
+ <article class="metric"><span>بازده نوری</span><strong id="metricEfficacy">100 <small>lm/W</small></strong><i>⌁</i></article>
+ <article class="metric"><span>دمای تخمینی ماژول</span><strong id="metricTemp">48 <small>°C</small></strong><i>♨</i></article>
+</section>
+<section class="section" id="studio">
+ <div class="section-head"><div><span class="eyebrow">01 / DIGITAL TWIN</span><h2>استودیوی مهندسی سه‌بعدی</h2><p>ساختار داخلی لامپ را بررسی و قطعات آن را به‌صورت مجزا مشاهده کن.</p></div><span class="section-index">01</span></div>
+ <div class="studio-layout">
+  <div class="viewport-panel"><div class="viewport-head"><span><i class="status-dot"></i> LIVE 3D VIEWPORT</span><span class="viewport-hint">برای چرخش، مدل را بکش</span></div><div id="lamp3d" class="viewport"><div class="loading3d" id="loading3d">در حال آماده‌سازی مدل سه‌بعدی…</div></div><div class="viewport-controls"><button id="assemble" class="control-btn selected">مونتاژ</button><button id="explode" class="control-btn">جداسازی قطعات</button><button id="reset3d" class="control-btn">بازنشانی دید</button><button id="autoRotate" class="control-btn">چرخش خودکار: خاموش</button></div></div>
+  <div class="component-panel"><div class="panel-title"><span>COMPONENT EXPLORER</span><b>قطعات سامانه</b></div><div id="componentList" class="component-list">
+   <button class="component active" data-part="dome"><span class="part-number">01</span><span><b>پوشش پخش‌کننده</b><small>DIFFUSER / PC</small></span><i>↗</i></button>
+   <button class="component" data-part="chip"><span class="part-number">02</span><span><b>تراشه LED</b><small>SEMICONDUCTOR</small></span><i>↗</i></button>
+   <button class="component" data-part="board"><span class="part-number">03</span><span><b>برد مدار چاپی</b><small>PCB / MCPCB</small></span><i>↗</i></button>
+   <button class="component" data-part="heatsink"><span class="part-number">04</span><span><b>هیت‌سینک</b><small>THERMAL MANAGEMENT</small></span><i>↗</i></button>
+   <button class="component" data-part="driver"><span class="part-number">05</span><span><b>درایور</b><small>POWER CONVERTER</small></span><i>↗</i></button>
+   <button class="component" data-part="base"><span class="part-number">06</span><span><b>پایه اتصال</b><small>SOCKET / BASE</small></span><i>↗</i></button>
+  </div><div class="part-detail"><span class="eyebrow">SELECTED COMPONENT</span><h3 id="partTitle">پوشش پخش‌کننده</h3><p id="partDescription">پوشش نیمه‌شفاف، نور LED را پخش می‌کند تا روشنایی یکنواخت‌تری ایجاد شود.</p><div class="spec-row"><span>جنس نمونه</span><b id="partMaterial">پلی‌کربنات</b></div><div class="spec-row"><span>کارکرد اصلی</span><b id="partRole">پخش نور</b></div></div></div>
+ </div>
+</section>
+<section class="section" id="photometry">
+ <div class="section-head"><div><span class="eyebrow">02 / PHOTOMETRIC MODEL</span><h2>شبیه‌ساز نورسنجی</h2><p>اثر شار نوری و فاصله را بر روشنایی تخمینی بررسی کن.</p></div><span class="section-index">02</span></div>
+ <div class="sim-grid"><div class="sim-card"><div class="card-top"><b>پارامترهای منبع نور</b><span>INPUT CONTROL</span></div><label>شار نوری <strong id="fluxVal">900 lm</strong></label><input id="flux" type="range" min="100" max="2000" value="900" step="50"><div class="range-scale"><span>100 lm</span><span>2000 lm</span></div><label>فاصله از منبع <strong id="distanceVal">1.0 m</strong></label><input id="distance" type="range" min="0.5" max="5" value="1" step="0.1"><div class="range-scale"><span>0.5 m</span><span>5 m</span></div><label>ضریب بهره نوری <strong id="beamVal">1.00</strong></label><input id="beam" type="range" min="0.2" max="1" value="1" step="0.05"><div class="range-scale"><span>0.20</span><span>1.00</span></div></div>
+ <div class="sim-card result-card"><div class="card-top"><b>خروجی شبیه‌سازی</b><span>LIVE ESTIMATE</span></div><div class="lux-result"><strong id="luxResult">71.6</strong><span>lux</span></div><p>روشنایی تخمینی روی سطح عمود بر محور منبع، با فرض توزیع همسانگرد.</p><div class="formula">E ≈ (Φ × k) / (4π × r²)</div><div class="result-bar"><span id="luxBar"></span></div><div class="result-foot"><span>ILLUMINANCE</span><b id="luxLevel">متوسط</b></div><small class="disclaimer">مدل ساده‌شده؛ برای طراحی واقعی به منحنی توزیع شدت نور و شرایط محیط نیاز است.</small></div></div>
+</section>
+<section class="section" id="electrical">
+ <div class="section-head"><div><span class="eyebrow">03 / ELECTRICAL ENGINEERING</span><h2>آزمایشگاه الکتریکی</h2><p>توان و مقاومت معادل را با تغییر ولتاژ و جریان بررسی کن.</p></div><span class="section-index">03</span></div>
+ <div class="electrical-layout"><div class="sim-card"><div class="card-top"><b>منبع تغذیه DC</b><span>VOLTAGE / CURRENT</span></div><label>ولتاژ ورودی <strong id="voltageVal">12.0 V</strong></label><input id="voltage" type="range" min="3" max="24" value="12" step=".5"><label>جریان <strong id="currentVal">0.75 A</strong></label><input id="current" type="range" min=".1" max="2" value=".75" step=".05"><div class="circuit-visual"><div class="terminal">+</div><div class="wire"></div><div class="resistor">R</div><div class="wire"></div><div class="terminal">−</div></div></div><div class="electrical-output"><div class="output-tile"><span>توان الکتریکی</span><strong id="powerOut">9.00 W</strong><small>P = V × I</small></div><div class="output-tile"><span>مقاومت معادل</span><strong id="resistanceOut">16.00 Ω</strong><small>R = V / I</small></div><div class="output-tile"><span>انرژی در یک ساعت</span><strong id="energyOut">9.00 Wh</strong><small>W = P × t</small></div><div class="output-tile"><span>بازده فرضی</span><strong id="efficiencyOut">88 %</strong><small>مدل نمونه</small></div></div></div>
+</section>
+<section class="section" id="thermal">
+ <div class="section-head"><div><span class="eyebrow">04 / THERMAL ANALYSIS</span><h2>تحلیل حرارتی</h2><p>اثر توان تلفاتی و مقاومت حرارتی بر دمای تخمینی ماژول.</p></div><span class="section-index">04</span></div>
+ <div class="thermal-layout"><div class="thermal-visual"><div class="thermal-core"><span>LED</span><b id="thermalTemp">48°</b></div><div class="thermal-caption">THERMAL CORE / CONCEPTUAL MODEL</div></div><div class="sim-card"><div class="card-top"><b>شرایط حرارتی</b><span>PARAMETERS</span></div><label>دمای محیط <strong id="ambientVal">25 °C</strong></label><input id="ambient" type="range" min="10" max="40" value="25"><label>مقاومت حرارتی کل <strong id="thermalResistanceVal">5 °C/W</strong></label><input id="thermalResistance" type="range" min="1" max="12" value="5" step=".5"><label>توان تلفاتی <strong id="lossVal">4.0 W</strong></label><input id="loss" type="range" min="1" max="10" value="4" step=".5"><div class="thermal-equation">T<sub>j</sub> ≈ T<sub>a</sub> + P<sub>loss</sub> × R<sub>θ</sub></div><p class="model-note">این محاسبه مدل حرارتی متمرکز و ساده‌شده است؛ دمای واقعی به هندسه، جریان هوا و مقاومت‌های تماس وابسته است.</p></div></div>
+</section>
+<section class="section" id="analytics">
+ <div class="section-head"><div><span class="eyebrow">05 / DATA ANALYTICS</span><h2>تحلیل و ثبت نتایج</h2><p>خلاصه پارامترهای جاری را دریافت کن.</p></div><span class="section-index">05</span></div>
+ <div class="analytics-card"><div class="chart-head"><div><b>رابطه فاصله و روشنایی</b><small>INVERSE-SQUARE RELATIONSHIP</small></div><button class="secondary-btn" id="exportReport">خروجی گزارش CSV ↓</button></div><canvas id="luxChart" height="180"></canvas><div class="chart-legend"><span><i></i> روشنایی محاسبه‌شده</span><span>بر اساس پارامترهای فعلی</span></div></div>
+</section>
+<footer><div class="brand footer-brand"><span class="brand-mark">YL</span><span><b>YEGI</b><small>LUMEN LAB</small></span></div><p>یک محیط آموزشی تعاملی برای مهندسی نور و فناوری روشنایی.</p><span>DESIGNED FOR SCIENCE · 2026</span></footer>
+</main>
+<div class="toast" id="toast"></div>
+</body></html>
